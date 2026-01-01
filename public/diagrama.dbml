@@ -1,0 +1,97 @@
+Table users{
+    id int [pk, increment]
+    nombre varchar
+    apellido varchar
+    email varchar
+    password varchar
+    estado booleano
+
+    created_at timestamp
+    updated_at timestamp
+    deleted_at timestamp
+}
+
+Table categorias {
+    id int [pk, increment]
+    nombre varchar
+    slug varchar
+    descripcion text
+
+    created_at timestamp
+    updated_at timestamp
+}
+
+Table productos {
+    id int [pk, increment]
+    categoria_id int [ref: > categorias.id]
+    codigo varchar [unique]
+    nombre varchar
+    descripcion_corta text
+    descripcion_larga text
+    precio_compra decimal
+    precio_venta decimal
+    stock integer
+
+    created_at timestamp
+    updated_at timestamp
+}
+
+Table producto_imagenes {
+    id int [pk, increment]
+    producto_id int [ref: > productos.id]
+    imagen text
+
+    created_at timestamp
+    updated_at timestamp
+}
+
+Table producto_favoritos{
+    id int [pk, increment]
+    usuario_id int [ref: > users.id]
+    producto_id int [ref: > productos.id]
+
+    created_at timestamp
+    updated_at timestamp
+}
+
+Table carritos {
+    id int [pk, increment]
+    usuario_id int [ref: > users.id]
+    producto_id int [ref: > productos.id]
+    precio_venta decimal
+    cantidad integer
+    sub_total decimal
+
+    created_at timestamp
+    updated_at timestamp
+}
+
+Table ordenes {
+    id int [pk, increment]
+    usuario_id int [ref: > users.id]
+    total decimal
+    direccion_envio text
+    metodo_pago varchar
+    estado_pago varchar
+    estado_orden varchar
+
+    ultimos_digitos nullable
+    tipo_tarjeta nullable
+    token_pago nullable
+    nota text
+
+    created_at timestamp
+    updated_at timestamp
+}
+
+Table detalle_ordenes {
+    id int [pk, increment]
+    orden_id int [ref: > ordenes.id]
+    producto_id int [ref: > productos.id]
+    cantidad integer
+    precio decimal
+    sub_total decimal
+
+    created_at timestamp
+    updated_at timestamp
+}
